@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#131314">
-<title>Faceless Shorts skill</title>
-<link rel="icon" type="image/png" href="img/icon-180.png">
+<meta name="theme-color" content="#020a1f">
+<title>Faceless Shorts skill by Curio Coded</title>
+<meta name="claude:search" content="Sales page for the Faceless Shorts skill by Curio Coded, which makes animated vertical shorts in code. Dark navy page with a yellow accent, a glossy 3D logo, a wall of looping example clips, a style picker, a six-step pipeline and a $29 buy panel.">
+<link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="description" content="A skill for Claude Code that scripts, voices, captions, animates and renders narrated vertical shorts in code on your own computer.">
-<link rel="canonical" href="https://mohamed-elhossamy.github.io/curiocoded/">
+<meta name="description" content="A skill for Claude Code that writes, voices, captions, animates and renders narrated vertical shorts in code on your own computer.">
+<link rel="canonical" href="https://curiocoded.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Faceless Shorts skill by Curio Coded">
 <meta property="og:description" content="Animated shorts, built in code. A skill for Claude Code that makes narrated vertical shorts on your own computer.">
-<meta property="og:image" content="https://mohamed-elhossamy.github.io/curiocoded/img/og.png">
-<meta property="og:url" content="https://mohamed-elhossamy.github.io/curiocoded/">
+<meta property="og:image" content="https://curiocoded.github.io/img/og.jpg">
+<meta property="og:url" content="https://curiocoded.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/brand-3d.jpg">
 <script>
 /* ============ EDIT THESE BEFORE GOING LIVE ============ */
 window.SITE = {
@@ -31,165 +33,218 @@ window.SITE = {
 </script>
 <style>
 :root{
-  /* graphite ramp, one accent taken from the Curio Coded question mark */
-  --bg:#131314; --raise:#1b1b1d; --raise2:#232326;
-  --line:rgba(240,238,232,.10); --line2:rgba(240,238,232,.18);
-  --text:#f0eee8; --text2:#b4b2ac; --text3:#85837e;
-  --accent:#ffcf1f; --accent-ink:#17150b;
+  /* navy-black taken from the edges of the Curio Coded 3D art, glossy white, one yellow from the question mark */
+  --bg:#020a1f; --bg2:#06112b; --card:#0a1734; --card2:#0e1d40;
+  --line:rgba(190,205,255,.10); --line2:rgba(190,205,255,.18);
+  --text:#f3f5fb; --text2:#b4bdd6; --text3:#8590ae;
+  --y:#ffd23f; --y2:#ffe27a; --ink:#1a1400;
+  --r:20px; --rs:12px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:'Unbounded',system-ui,sans-serif;
   --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:dark;
+  --mono:'Geist Mono',ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}
-ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-weight:500;text-wrap:balance}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:16px;top:-48px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500}
-.skip:focus{top:12px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-[id]{scroll-margin-top:88px}
-
-/* brace signature: the logo's { } around one word */
-.br{font-family:var(--mono);font-weight:400;color:var(--accent)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
+section[id],div[id]{scroll-margin-top:88px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:30}
+.skip:focus{left:8px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:rgba(19,19,20,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
-.logo .q{font:500 17px/1 var(--mono);color:var(--text)}
-.logo .q b{color:var(--accent);font-weight:500}
-.links{display:flex;gap:28px;margin-left:auto}
-.links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .15s var(--ease)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(2,10,31,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 16px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--text2);transition:color .2s}
 .links a:hover{color:var(--text)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:10px;font:500 16px/1 var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease);touch-action:manipulation}
-.btn.pri{background:var(--accent);color:var(--accent-ink)}
-.btn.pri:hover{background:#ffdb52}
-.btn.sec{border-color:var(--line2);color:var(--text)}
-.btn.sec:hover{background:var(--raise)}
-.btn:active{transform:scale(.98)}
-.btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:8px}
-.btn[aria-disabled="true"]{background:var(--raise2);color:var(--text2);border-color:var(--line);cursor:default;transform:none}
+/* buttons: all pill, one rule */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;border:0;transition:transform .2s var(--ease),background-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.pri{background:linear-gradient(180deg,var(--y2),var(--y));color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px -10px rgba(255,210,63,.55)}
+.pri:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 36px -12px rgba(255,210,63,.7)}
+.sec{background:rgba(255,255,255,.06);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.sec:hover{background:rgba(255,255,255,.1)}
+.btn.sm{height:42px;padding:0 18px;font-size:14px}
+.btn[aria-disabled="true"]{background:var(--card2);color:var(--text3);box-shadow:inset 0 0 0 1px var(--line);cursor:default;transform:none}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding:72px 0 96px}
-.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.04;letter-spacing:-.03em}
-.hero p{margin-top:24px;font-size:19px;line-height:1.55;color:var(--text2);max-width:46ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.phone{position:relative;justify-self:center;width:min(100%,336px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 0 0 8px var(--raise),0 0 0 9px var(--line),0 40px 80px -24px rgba(0,0,0,.7)}
-.phone video{width:100%;height:100%;object-fit:cover}
-.pp{position:absolute;right:12px;bottom:12px;height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.6);color:#fff;font:500 13px/1 var(--sans);cursor:pointer}
-.cap{margin-top:20px;text-align:center;font-size:13px;color:var(--text3)}
+.hero{position:relative;min-height:calc(100dvh - 68px);display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:40px;padding:40px 0 24px}
+.hero::before{content:"";position:absolute;inset:-68px -50vw 0;z-index:-1;background:radial-gradient(60% 55% at 72% 46%,rgba(35,80,190,.30),transparent 70%),radial-gradient(40% 40% at 70% 60%,rgba(255,210,63,.07),transparent 70%)}
+h1{font:800 clamp(40px,5.6vw,78px)/1.02 var(--display);letter-spacing:-.035em;margin:0 0 24px}
+h1 .y{color:var(--y)}
+.lede{font-size:19px;line-height:1.55;color:var(--text2);max-width:30ch;margin:0 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;height:min(640px,78vh);min-height:480px}
+.stage .art{position:absolute;inset:0 0 auto auto;width:min(560px,100%);aspect-ratio:1;height:auto;right:-4%;top:-2%;translate:0 0;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent);opacity:.95}
+.ph{position:absolute;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 7px #0b0f1a,0 0 0 8px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.8)}
+.ph video,.ph img{width:100%;height:100%;object-fit:cover}
+.stage .p1{width:min(250px,40%);left:4%;bottom:2%;rotate:-7deg}
+.stage .p2{width:min(250px,40%);right:2%;bottom:6%;rotate:6deg}
 
-section{padding:96px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em}
-.sub{margin-top:12px;color:var(--text2);max-width:60ch}
+/* sections */
+section{padding:96px 0}
+h2{font:800 clamp(32px,4vw,54px)/1.06 var(--display);letter-spacing:-.03em;margin:0 0 18px;max-width:18ch}
+.sub{color:var(--text2);font-size:18px;max-width:58ch;margin:0 0 48px}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 8px}
 
-/* styles viewer */
-.viewer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;margin-top:48px;align-items:start}
-.tabs{display:grid;gap:2px}
-.tab{display:grid;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text2);font:inherit;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
-.tab b{font-weight:500;font-size:17px;color:var(--text)}
-.tab span{font-size:14px;line-height:1.45;display:none}
-.tab small{font:400 12px/1 var(--mono);color:var(--text3)}
-.tab:hover{background:var(--raise)}
-.tab[aria-selected="true"]{background:var(--raise);border-color:var(--line)}
-.tab[aria-selected="true"] span{display:block}
-.tab[aria-selected="true"] b::before{content:'{ ';font-family:var(--mono);font-weight:400;color:var(--accent)}
-.tab[aria-selected="true"] b::after{content:' }';font-family:var(--mono);font-weight:400;color:var(--accent)}
-.sheet{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--raise)}
+/* wall of real shorts */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.wall figure{margin:0}
+.wall figure:nth-child(even){translate:0 48px}
+.wall .ph{position:relative;width:100%}
+.wall figcaption{margin-top:14px;font-size:14px;color:var(--text3)}
+.wall figcaption b{display:block;color:var(--text);font-weight:600;font-size:15px}
+
+/* styles picker */
+.picker{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+.tabs{display:grid;gap:6px}
+.tab{all:unset;cursor:pointer;display:block;padding:16px 18px;border-radius:var(--rs);color:var(--text2);transition:background-color .2s,color .2s}
+.tab b{display:block;font:700 16px/1.2 var(--display);letter-spacing:-.01em;color:var(--text)}
+.tab small{display:block;margin-top:6px;font:400 13px/1.4 var(--mono);color:var(--text3)}
+.tab:hover{background:rgba(255,255,255,.04)}
+.tab[aria-selected="true"]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.tab[aria-selected="true"] b{color:var(--y)}
+.panel{background:var(--card);border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+.panel .ph{position:relative;width:100%;box-shadow:0 0 0 5px #0b0f1a,0 0 0 6px rgba(255,255,255,.12)}
+.panel p{margin:0 0 18px;color:var(--text2)}
+.sheet{border-radius:var(--rs);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .sheet img{width:100%;height:auto}
-.sheetnote{margin-top:12px;font-size:13px;color:var(--text3)}
-#watch{margin-top:24px;font-size:14px;color:var(--text2);display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--text3);margin-top:10px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;counter-reset:s}
-.steps li{counter-increment:s;border-top:1px solid var(--line2);padding-top:16px}
-.steps li::before{content:counter(s,decimal-leading-zero);font:400 13px/1 var(--mono);color:var(--accent)}
-.steps h3{font-size:18px;margin-top:12px}
-.steps p{margin-top:8px;color:var(--text2);font-size:15px;line-height:1.55}
+/* pipeline */
+.pipe{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.pipe::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:linear-gradient(90deg,var(--y),rgba(255,210,63,.15))}
+.pipe li{position:relative;padding-right:22px}
+.pipe .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--y);font:700 15px/1 var(--mono);color:var(--y);margin-bottom:22px;position:relative}
+.pipe li:last-child .dot{background:var(--y);color:var(--ink)}
+.pipe p{margin:0;color:var(--text2);font-size:15px}
 
-/* before you buy */
-.facts{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;margin-top:48px}
-.facts h3{font-size:18px}
-.spec{margin-top:16px}
-.spec div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-.spec dt{color:var(--text3);font-size:14px;padding-top:1px}
-.spec dd{font-size:15px;color:var(--text)}
-.plain{margin-top:16px;display:grid;gap:12px}
-.plain li{position:relative;padding-left:20px;font-size:15px;color:var(--text2)}
-.plain li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--text3)}
-.not{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px}
-.stack{display:grid;gap:40px;align-content:start}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(220px,auto);gap:16px}
+.cell{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;position:relative}
+.cell p{margin:0;color:var(--text2);font-size:15px}
+.c-cmd{grid-column:span 4;background:linear-gradient(160deg,#0d1c42,#08122c)}
+.c-zero{grid-column:span 2;background:var(--y);color:var(--ink)}
+.c-zero p{color:#3a2f00}
+.c-zero .big{font:800 72px/1 var(--display);letter-spacing:-.04em;margin:0 0 12px}
+.c-batch{grid-column:span 2}
+.c-post{grid-column:span 2}
+.c-local{grid-column:span 2}
+.c-local p{max-width:19ch}
+.c-local .mini{position:absolute;right:0;bottom:-12px;width:180px;height:180px;-webkit-mask:radial-gradient(closest-side,#000 64%,transparent);mask:radial-gradient(closest-side,#000 64%,transparent);pointer-events:none}
+.term{margin:22px 0 0;background:#030817;border-radius:var(--rs);padding:18px 20px;font:400 14px/1.75 var(--mono);color:var(--text2);box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto}
+.term .k{color:var(--y)}
+.term .ok{color:#9be29b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font:500 13px/1 var(--mono);padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:1.1fr 1fr;gap:48px}
+.spec{margin:0;display:grid;gap:18px}
+.spec div{display:grid;grid-template-columns:128px 1fr;gap:16px}
+.spec dt{font-weight:600}
+.spec dd{margin:0;color:var(--text2)}
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plain li{position:relative;padding-left:22px;color:var(--text2)}
+.plain li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--y)}
+.not{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:28px}
+.not .plain li::before{background:var(--text3)}
 
 /* faq */
-.faq{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:500;font-size:17px}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font:400 18px/1 var(--mono);color:var(--text3)}
-details[open] summary::after{content:'\2212'}
-summary:hover::after{color:var(--accent)}
-details p{padding:0 0 20px;color:var(--text2);max-width:62ch;font-size:15px}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 24px/1 var(--sans);color:var(--y);transition:rotate .25s var(--ease)}
+details[open] summary::after{rotate:45deg}
+details p{margin:0 0 18px;color:var(--text2);max-width:62ch}
 
-/* buy */
-.buy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:48px}
-.price{font:500 clamp(64px,9vw,112px)/.9 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.buy h2{margin-top:20px}
-.buy .sub{max-width:48ch}
-.buyact{display:grid;gap:12px;justify-items:end}
-.note{font-size:13px;color:var(--text3);max-width:34ch;text-align:right}
+/* final buy */
+.buy{position:relative;border-radius:32px;overflow:hidden;padding:64px;display:grid;grid-template-columns:1fr minmax(260px,400px);gap:40px;align-items:center;background:radial-gradient(70% 120% at 85% 50%,rgba(40,90,210,.35),transparent 70%),linear-gradient(160deg,#0c1a3e,#050d24);box-shadow:inset 0 0 0 1px var(--line2)}
+.buy .art{width:100%;height:auto;aspect-ratio:1;margin:-40px 0;-webkit-mask:radial-gradient(closest-side,#000 66%,transparent);mask:radial-gradient(closest-side,#000 66%,transparent);pointer-events:none}
+.buy > *{position:relative}
+.price{font:800 clamp(64px,8vw,112px)/1 var(--display);letter-spacing:-.05em;margin:0 0 8px;color:var(--y)}
+.buyact{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
+.buyact .note{max-width:34ch;margin:0;font-size:14px;color:var(--text3)}
 
-footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--text3);font-size:13px;display:grid;gap:8px}
-footer p{max-width:80ch}
-[hidden]{display:none!important}
+footer{padding:56px 0 72px;color:var(--text3);font-size:14px;display:grid;gap:10px}
+footer p{margin:0;max-width:80ch}
+#watch{display:flex;gap:18px;align-items:center;margin:0;color:var(--text2)}
+#watch a{color:var(--text);text-decoration:none;font-weight:600;border-bottom:1px solid var(--y)}
 
-@media (max-width:900px){
-  .wrap{padding:0 20px}
-  .links{display:none}
-  .nav .wrap{justify-content:space-between}
-  .hero{grid-template-columns:1fr;gap:48px;padding:48px 0 64px}
-  .hero p{font-size:17px}
-  .phone{width:min(78%,300px)}
-  section{padding:64px 0}
-  .viewer,.faq,.facts{grid-template-columns:1fr;gap:32px}
-  .tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{padding:10px 14px;border-color:var(--line)}
-  .tab span,.tab small{display:none!important}
-  .tab b{font-size:15px}
-  .tab[aria-selected="true"] b::before,.tab[aria-selected="true"] b::after{content:none}
-  .tab[aria-selected="true"]{border-color:var(--accent)}
-  .mdesc{display:block!important}
-  .steps{grid-template-columns:1fr;gap:28px}
-  .spec div{grid-template-columns:104px 1fr}
-  .buy{grid-template-columns:1fr;padding:28px;align-items:start}
-  .buyact{justify-items:start}
-  .note{text-align:left}
-  .btn{width:100%}
-  .btn.sm{width:auto}
+/* motion */
+.rv{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
+.hero .rv:nth-child(2){transition-delay:.08s}.hero .rv:nth-child(3){transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;translate:none;transition:none}
+  .btn,.tab{transition:none}
 }
-.mdesc{display:none;font-size:15px;color:var(--text2);margin:-12px 0 16px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tab,.links a{transition:none}}
+
+/* tablet */
+@media (max-width:1080px){
+  .links{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .stage{height:560px}
+  .stage .art{width:min(540px,100%);right:50%;translate:50% 0}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .picker,.faq,.facts{grid-template-columns:1fr}
+  .tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab small{display:none}
+  .pipe{grid-template-columns:1fr 1fr 1fr;row-gap:40px}
+  .pipe::before{display:none}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .c-cmd{grid-column:span 2}.c-zero,.c-batch,.c-post,.c-local{grid-column:span 1}
+  .buy{grid-template-columns:1fr;padding:48px 32px}
+  .buy .art{width:min(320px,80%);margin:-24px auto -40px}
+}
+/* phone */
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,1240px)}
+  .hero{padding:32px 0 48px;gap:24px}
+  .lede{font-size:17px}
+  .cta .btn{width:100%}
+  .stage{height:420px;min-height:0}
+  .stage .art{width:min(400px,100%);right:50%;translate:50% 0;top:-6%}
+  .stage .p1,.stage .p2{width:44%}
+  section{padding:72px 0}
+  .wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:0 16px 8px;scrollbar-width:none}
+  .wall::-webkit-scrollbar{display:none}
+  .wall figure{flex:0 0 62%;scroll-snap-align:start}
+  .wall figure:nth-child(even){translate:none}
+  .panel{grid-template-columns:1fr;padding:18px}
+  .panel .ph{width:58%;margin-inline:auto}
+  .pipe{grid-template-columns:1fr;row-gap:28px}
+  .pipe li{display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding:0}
+  .pipe .dot{margin:0;grid-row:span 2}
+  .bento{grid-template-columns:1fr}
+  .c-cmd,.c-zero,.c-batch,.c-post,.c-local{grid-column:auto}
+  .spec div{grid-template-columns:1fr;gap:2px}
+  .buy{padding:40px 22px}
+  .buyact .btn{width:100%}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" translate="no"><span class="q" aria-hidden="true">{<b>?</b>}</span>Curio Coded</a>
+    <a class="logo" href="#top" translate="no"><img src="img/icon-64.png" width="34" height="34" alt="">Curio Coded</a>
     <nav class="links" aria-label="Sections">
+      <a href="#examples">Examples</a>
       <a href="#styles">Styles</a>
       <a href="#how">How it works</a>
-      <a href="#need">Requirements</a>
       <a href="#faq">Questions</a>
     </nav>
     <a class="btn pri sm" data-buy data-short href="#buy">Get the skill</a>
@@ -200,140 +255,172 @@ footer p{max-width:80ch}
 <div class="wrap" id="top">
   <div class="hero">
     <div>
-      <h1>Animated shorts, built in <span class="br">{</span>code<span class="br">}</span></h1>
-      <p>A skill for Claude Code that scripts, voices, captions, animates and renders vertical shorts on your own computer. You bring your own Claude plan.</p>
-      <div class="cta">
+      <h1 class="rv">Animated shorts, built in <span class="y">code</span></h1>
+      <p class="lede rv">A Claude Code skill that writes, voices, captions, animates and renders vertical shorts on your own computer.</p>
+      <div class="cta rv">
         <a class="btn pri" data-buy href="#buy">Get the skill</a>
-        <a class="btn sec" href="#styles">See the six styles</a>
+        <a class="btn sec" href="#examples">Watch examples</a>
       </div>
     </div>
-    <div>
-      <div class="phone">
-        <video id="ex" muted loop playsinline preload="metadata" poster="img/example-poster.jpg" width="540" height="960" aria-label="Example short made by the skill: what happens if you hold your breath, in the Deep Dive 3D style. Silent preview.">
-          <source src="img/example.mp4" type="video/mp4">
-        </video>
-        <button class="pp" id="pp" type="button" aria-controls="ex">Play</button>
-      </div>
-      <p class="cap">A real render from the skill, shown without sound</p>
+    <div class="stage" aria-label="Two real shorts made with the skill, playing without sound">
+      <img class="art" src="img/brand-3d.jpg" width="960" height="960" alt="">
+      <div class="ph p1"><video data-auto muted loop playsinline preload="metadata" poster="img/c-space-no-suit.jpg" width="360" height="640" aria-label="Deep Dive 3D short: what happens in space without a suit"><source src="img/c-space-no-suit.mp4" type="video/mp4"></video></div>
+      <div class="ph p2"><video data-auto muted loop playsinline preload="metadata" poster="img/c-emu-war-1932.jpg" width="360" height="640" aria-label="Tall Tale 3D short: the Emu War of 1932"><source src="img/c-emu-war-1932.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 
+  <section id="examples">
+    <h2 class="rv">Every clip here came out of the skill</h2>
+    <p class="sub rv">Real renders from the Curio Coded accounts, cut to a few silent seconds. No AI video generator touched them. Each frame is drawn by code.</p>
+    <div class="wall">
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-minus-40-body.jpg" width="360" height="640" aria-label="Deep Dive 3D short about minus 40 degrees"><source src="img/c-minus-40-body.mp4" type="video/mp4"></video></div><figcaption><b>What -40° does to you</b>Deep Dive 3D</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-village-1.jpg" width="360" height="640" aria-label="Night File 3D mystery short"><source src="img/c-village-1.mp4" type="video/mp4"></video></div><figcaption><b>The village that locks its doors</b>Night File 3D</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-zombie-day1.jpg" width="360" height="640" aria-label="Stick Story short: stuck in a supermarket on day one"><source src="img/c-zombie-day1.mp4" type="video/mp4"></video></div><figcaption><b>Day one, stuck in a supermarket</b>Stick Story</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-night-sky-fell-1833.jpg" width="360" height="640" aria-label="Paper Atlas short about the 1833 meteor storm"><source src="img/c-night-sky-fell-1833.mp4" type="video/mp4"></video></div><figcaption><b>The night the sky fell, 1833</b>Paper Atlas</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-breath.jpg" width="360" height="640" aria-label="Deep Dive 3D short about holding your breath"><source src="img/c-breath.mp4" type="video/mp4"></video></div><figcaption><b>Hold your breath too long</b>Deep Dive 3D</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-blackout-2.jpg" width="360" height="640" aria-label="Stick Story short about a blackout"><source src="img/c-blackout-2.mp4" type="video/mp4"></video></div><figcaption><b>Surviving a blackout</b>Stick Story</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-emu-war-1932.jpg" width="360" height="640" aria-label="Tall Tale 3D short about the Emu War"><source src="img/c-emu-war-1932.mp4" type="video/mp4"></video></div><figcaption><b>The war Australia lost to emus</b>Tall Tale 3D</figcaption></figure>
+      <figure class="rv"><div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/c-space-boil.jpg" width="360" height="640" aria-label="Deep Dive 3D short about space without a suit"><source src="img/c-space-boil.mp4" type="video/mp4"></video></div><figcaption><b>Space without a suit</b>Deep Dive 3D</figcaption></figure>
+    </div>
+  </section>
+
   <section id="styles">
-    <h2>Six looks, each with a finished example</h2>
-    <p class="sub">Every style ships with its style sheet, its rule book and a complete project that renders as it is.</p>
-    <div class="viewer">
+    <h2 class="rv">Six looks, each ready to render</h2>
+    <p class="sub rv">Every style ships with a style sheet, a rule book and a complete example project.</p>
+    <div class="picker rv">
       <div class="tabs" role="tablist" aria-label="Video styles">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="sheet" id="t-deep-dive" data-img="deep-dive" data-alt="Deep Dive 3D style sheet: stylised 3D people, x-ray bodies, scenes inside the body and captions with one yellow word"><b>Deep Dive 3D</b><span>Body and science explainers. Sculpted 3D people in sunlit rooms, glowing x-ray cutaways and camera trips through blood vessels.</span><small>3D, 30 to 45 s</small></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-night-file" tabindex="-1" data-img="night-file" data-alt="Night File 3D style sheet: dark rooms with one light, a red glowing figure, case files and typewriter captions"><b>Night File 3D</b><span>Unsolved mysteries and true crime. Dark rooms with a single light, faceless figures, typewriter dates and case-file inserts.</span><small>3D, 30 to 45 s</small></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-tall-tale" tabindex="-1" data-img="tall-tale" data-alt="Tall Tale 3D style sheet: flat cartoon people with round heads in a sunny 3D town, one-word captions"><b>Tall Tale 3D</b><span>Funny true stories. Flat cartoon people acting in a sunny 3D town, a camera that keeps moving, one word on screen at a time.</span><small>2D in 3D, 40 to 60 s</small></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-inside-out" tabindex="-1" data-img="inside-out" data-alt="Inside Out style sheet: flat 2D character with an x-ray torso and bold two-word captions"><b>Inside Out</b><span>Fast flat explainers. A simple hero, x-ray cutaways, bold captions and a cut every second or two.</span><small>2D, 25 to 40 s</small></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-stick-story" tabindex="-1" data-img="stick-story" data-alt="Stick Story style sheet: stick figures with expressive eyes in flat rooms with gold step cards"><b>Stick Story</b><span>Survival steps and what-would-you-do stories. Stick people with acting eyes, flat rooms by day and night, gold step cards.</span><small>2D, 30 to 45 s</small></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-paper-atlas" tabindex="-1" data-img="paper-atlas" data-alt="Paper Atlas style sheet: cut-paper history scenes with parchment maps and crimson routes"><b>Paper Atlas</b><span>History in cut paper. Parchment maps, crimson routes, gold date ribbons and period figures.</span><small>2D, 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel" id="t-deep-dive" data-k="deep-dive" data-d="Body and science explainers. Sculpted 3D people in sunlit rooms, glowing x-ray cutaways and camera trips through blood vessels."><b>Deep Dive 3D</b><small>3D · 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" id="t-night-file" tabindex="-1" data-k="night-file" data-d="Unsolved mysteries and true crime. Dark rooms with a single light, faceless figures, typewriter dates and case-file inserts."><b>Night File 3D</b><small>3D · 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" id="t-tall-tale" tabindex="-1" data-k="tall-tale" data-d="Funny true stories. Flat cartoon people acting in a sunny 3D town, a camera that keeps moving, one word on screen at a time."><b>Tall Tale 3D</b><small>2D in 3D · 40 to 60 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" id="t-inside-out" tabindex="-1" data-k="inside-out" data-d="Fast flat explainers. A simple hero, x-ray cutaways, bold captions and a cut every second or two."><b>Inside Out</b><small>2D · 25 to 40 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" id="t-stick-story" tabindex="-1" data-k="stick-story" data-d="Survival steps and what-would-you-do stories. Stick people with acting eyes, flat rooms by day and night, gold step cards."><b>Stick Story</b><small>2D · 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" id="t-paper-atlas" tabindex="-1" data-k="paper-atlas" data-d="History in cut paper. Parchment maps, crimson routes, gold date ribbons and period figures."><b>Paper Atlas</b><small>2D · 30 to 45 s</small></button>
       </div>
-      <div id="sheet" role="tabpanel" aria-labelledby="t-deep-dive">
-        <p class="mdesc" id="mdesc"></p>
-        <div class="sheet"><img id="sheetimg" src="img/deep-dive.jpg" width="1280" height="666" alt="Deep Dive 3D style sheet: stylised 3D people, x-ray bodies, scenes inside the body and captions with one yellow word"></div>
-        <p class="sheetnote">The style sheet that ships with this style, drawn by the style's own code</p>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-deep-dive">
+        <div class="ph"><img id="frame" src="img/f-deep-dive.jpg" width="360" height="640" alt="Opening frame of the Deep Dive 3D example"></div>
+        <div>
+          <p id="desc">Body and science explainers. Sculpted 3D people in sunlit rooms, glowing x-ray cutaways and camera trips through blood vessels.</p>
+          <div class="sheet"><img id="sheetimg" src="img/deep-dive.jpg" width="1280" height="666" alt="Deep Dive 3D style sheet"></div>
+          <p class="note">The style sheet that ships with this style, drawn by the style's own code</p>
+        </div>
       </div>
     </div>
-    <p id="watch" hidden>Finished videos:</p>
   </section>
 
   <section id="how">
-    <h2>From a topic to an MP4</h2>
-    <p class="sub">You give Claude a topic. The skill tells it how to do the rest, and it asks before it builds.</p>
-    <ol class="steps">
-      <li><h3>Plan</h3><p>Claude writes the narration, the caption for each cut, the shot list and the sources for every fact.</p></li>
-      <li><h3>Voice</h3><p>A voice model that runs on your computer reads the script. You can record your own voice instead.</p></li>
-      <li><h3>Timing</h3><p>A speech model on your computer finds when each word is said, so cuts and captions land on the word.</p></li>
-      <li><h3>Animation</h3><p>Each shot is drawn in code with the style's kit. The 3D styles render real 3D in the browser.</p></li>
-      <li><h3>Sound</h3><p>Sound effects and a music bed are generated in code and mixed under the voice.</p></li>
-      <li><h3>Check and render</h3><p>Claude reviews a time-stamped sheet of the whole video, fixes what is wrong, then renders a 1080 by 1920 MP4.</p></li>
+    <h2 class="rv">From a topic to an MP4</h2>
+    <p class="sub rv">You give Claude a topic. The skill tells it how to do the rest, and it asks before it builds.</p>
+    <ol class="pipe rv">
+      <li><span class="dot">01</span><div><h3>Script</h3><p>Narration, captions, shot list and a source for every fact.</p></div></li>
+      <li><span class="dot">02</span><div><h3>Voice</h3><p>A voice model on your computer reads it. Or record your own.</p></div></li>
+      <li><span class="dot">03</span><div><h3>Timing</h3><p>Every cut and caption lands on the spoken word.</p></div></li>
+      <li><span class="dot">04</span><div><h3>Animate</h3><p>Each shot is drawn in code. The 3D styles render real 3D.</p></div></li>
+      <li><span class="dot">05</span><div><h3>Sound</h3><p>Effects and a music bed, generated and mixed under the voice.</p></div></li>
+      <li><span class="dot">06</span><div><h3>Render</h3><p>Checked frame by frame, then a 1080 by 1920 MP4.</p></div></li>
     </ol>
   </section>
 
-  <section id="need">
-    <h2>Read this before you buy</h2>
-    <p class="sub">Sales are final, so check that your setup fits.</p>
-    <div class="facts">
-      <div class="stack">
-        <div>
-          <h3>What you need</h3>
-          <dl class="spec">
-            <div><dt>Claude Code</dt><dd>On a Claude plan that includes it. That is a separate purchase from Anthropic.</dd></div>
-            <div><dt>Computer</dt><dd>Mac, Windows or Linux. On Windows the scripts run in Git&nbsp;Bash.</dd></div>
-            <div><dt>Software</dt><dd>Node.js 22 or newer, ffmpeg, Google Chrome and Python 3.10 or newer. Claude installs what is missing.</dd></div>
-            <div><dt>Disk</dt><dd>About 1&nbsp;GB for the voice and speech models, downloaded once during setup.</dd></div>
-            <div><dt>Render time</dt><dd>Without graphics acceleration the 3D styles take about two seconds per frame, so a 37 second video is roughly half an hour.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3>In the download</h3>
-          <ul class="plain">
-            <li>The skill file Claude follows, with the build and quality-check process</li>
-            <li>Six styles, each with a style sheet, a rule book and a complete example project</li>
-            <li>Setup and self-test scripts, plus the voice, timing and sound tools</li>
-            <li>One-command render, batch render that skips finished videos, and an automatic check of each video against platform specs and loudness</li>
-            <li>A title, caption and hashtags file written for each video</li>
-            <li>Install guide and licence. Updates to this version go to the email you buy with</li>
-          </ul>
-        </div>
+  <section id="get">
+    <h2 class="rv">What you get</h2>
+    <div class="bento">
+      <div class="cell c-cmd rv">
+        <h3>One command from project to finished video</h3>
+        <p>Claude writes the project. One script takes it the rest of the way and checks the result.</p>
+<pre class="term" aria-label="Example terminal output"><span class="k">$</span> bash scripts/make.sh ~/faceless-shorts/my-short
+voice → words → check → cues → mix → sheet → mp4 → verify
+<span class="ok">done:</span> renders/my-short.mp4</pre>
       </div>
-      <div class="stack">
+      <div class="cell c-zero rv">
+        <p class="big">$0</p>
+        <h3>per video</h3>
+        <p>No image or video generator, no credits. The pictures are code. You only need your Claude plan.</p>
+      </div>
+      <div class="cell c-batch rv">
+        <h3>Batch a whole folder</h3>
+        <p>Renders every project in one go and skips the ones that are already finished.</p>
+        <div class="chips"><span>batch.sh</span><span>skips done</span></div>
+      </div>
+      <div class="cell c-post rv">
+        <h3>Ready to post</h3>
+        <p>Each video gets a title, caption and hashtags file, and a check against platform specs and loudness.</p>
+        <div class="chips"><span>post.json</span><span>verify.py</span></div>
+      </div>
+      <div class="cell c-local rv">
+        <h3>Runs on your computer</h3>
+        <p>Mac, Windows or Linux. Your scripts and videos stay with you.</p>
+        <img class="mini" src="img/brand-3d.jpg" width="960" height="960" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="need">
+    <h2 class="rv">Read this before you buy</h2>
+    <p class="sub rv">Sales are final, so check that your setup fits.</p>
+    <div class="facts rv">
+      <div>
+        <h3>What you need</h3>
+        <dl class="spec" style="margin-top:18px">
+          <div><dt>Claude Code</dt><dd>On a Claude plan that includes it. That is a separate purchase from Anthropic.</dd></div>
+          <div><dt>Computer</dt><dd>Mac, Windows or Linux. On Windows the scripts run in Git&nbsp;Bash.</dd></div>
+          <div><dt>Software</dt><dd>Node.js 22 or newer, ffmpeg, Google Chrome and Python 3.10 or newer. Claude installs what is missing.</dd></div>
+          <div><dt>Disk</dt><dd>About 1&nbsp;GB for the voice and speech models, downloaded once during setup.</dd></div>
+          <div><dt>Render time</dt><dd>With a graphics chip, about real time (a 37 second video rendered in about 32 seconds on an Apple Silicon Mac). Without one, the 3D styles take about two seconds per frame.</dd></div>
+        </dl>
+      </div>
+      <div>
         <div class="not">
           <h3>What it does not do</h3>
-          <ul class="plain">
+          <ul class="plain" style="margin-top:14px">
             <li>It does not post videos for you or grow an account for you</li>
             <li>It does not promise views, followers or income. Nobody can</li>
-            <li>It does not use AI image or video generators. The pictures are code, so there is no cost per video beyond your Claude plan</li>
             <li>It does not check facts without supervision. Claude lists its sources and you should read them</li>
           </ul>
         </div>
-        <div>
-          <h3>Licence in plain words</h3>
-          <ul class="plain">
-            <li>One buyer, on your own computers</li>
-            <li>Make and publish as many videos as you like, for yourself or for clients, and keep what they earn</li>
-            <li>Do not share, resell or republish the skill files themselves</li>
-            <li>The bundled open-source parts keep their own licences, which are included</li>
-          </ul>
-        </div>
+        <h3>Licence in plain words</h3>
+        <ul class="plain" style="margin-top:14px">
+          <li>One buyer, on your own computers</li>
+          <li>Make and publish as many videos as you like, for yourself or for clients, and keep what they earn</li>
+          <li>Do not share, resell or republish the skill files themselves</li>
+          <li>The bundled open-source parts keep their own licences, which are included</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section id="faq">
     <div class="faq">
-      <h2>Questions</h2>
-      <div>
+      <h2 class="rv">Questions</h2>
+      <div class="rv">
         <details><summary>Do I need to know how to code?</summary><p>No. You talk to Claude in plain language and it runs the steps. You do need to be comfortable installing Claude Code and letting it run commands on your computer.</p></details>
         <details><summary>Is the voice a real person?</summary><p>No. It is an open-source text-to-speech model called Kokoro that runs on your own computer. If you would rather not use an AI voice, record the script yourself and the skill times the video to your recording. Check each platform's rules on labelling AI-generated audio before you post.</p></details>
         <details><summary>Can I use the videos commercially?</summary><p>Yes. The videos you make are yours. Each platform decides for itself what it pays for, so read their monetisation rules.</p></details>
         <details><summary>Does it work without a Claude subscription?</summary><p>No. The skill is a set of instructions and tools for Claude Code. Without Claude Code there is nothing to follow them.</p></details>
         <details><summary>What if it does not work on my computer?</summary><p>Run the self-test that comes with it and send us what it prints. We will help you get it running. Check the requirements above before you buy, because sales are final.</p></details>
         <details><summary>Can I get a refund?</summary><p>No. This is a download you keep, so all sales are final, except where the law in your country gives you a right to a refund.</p></details>
-        <details><summary>Who takes the payment?</summary><p>Checkout, tax and the download are handled by our store provider, which appears as the seller on your receipt.</p></details>
+        <details><summary>Who takes the payment?</summary><p>Checkout, tax and the download are handled by Gumroad, which appears as the seller on your receipt.</p></details>
       </div>
     </div>
   </section>
 
   <section id="buy">
-    <div class="buy">
+    <div class="buy rv">
       <div>
         <p class="price" id="price"></p>
-        <h2>One payment, yours to keep</h2>
-        <p class="sub">One download with all six styles. No subscription from us. All sales are final, so read the requirements first.</p>
+        <h2 style="margin:0 0 12px">One payment, yours to keep</h2>
+        <p class="sub" style="margin:0">All six styles in one download. No subscription from us.</p>
+        <div class="buyact">
+          <a class="btn pri" data-buy href="#buy">Get the skill</a>
+          <p class="note" id="buynote">You go to Gumroad's secure checkout. Any tax is added there for your country.</p>
+        </div>
       </div>
-      <div class="buyact">
-        <a class="btn pri" data-buy href="#buy">Get the skill</a>
-        <p class="note" id="buynote">You go to our store's secure checkout. Any tax is added there for your country.</p>
-      </div>
+      <img class="art" src="img/brand-3d.jpg" width="960" height="960" alt="" loading="lazy">
     </div>
   </section>
 </div>
 </main>
 
 <footer class="wrap">
+  <p id="watch" hidden>Follow Curio Coded:</p>
   <p id="sellerline">Faceless Shorts skill</p>
   <p>This page is an advertisement for our own product. It is not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
   <p>Bundled open-source software and fonts are used under their own licences, which ship in the download.</p>
@@ -357,7 +444,7 @@ footer p{max-width:80ch}
   var line = [S.product || 'Faceless Shorts skill'];
   if (S.seller) line.push('Sold by ' + S.seller);
   if (S.support) line.push('Help: ' + S.support);
-  document.getElementById('sellerline').textContent = line.join(' · ');
+  document.getElementById('sellerline').textContent = line.join('. ');
   var w = document.getElementById('watch'), names = {tiktok:'TikTok', instagram:'Instagram', youtube:'YouTube'}, any = false;
   Object.keys(names).forEach(function(k){
     var u = (S.accounts || {})[k]; if (!u) return; any = true;
@@ -365,31 +452,44 @@ footer p{max-width:80ch}
   });
   if (any) w.hidden = false;
 
-  // style viewer
-  var tabs = [].slice.call(document.querySelectorAll('.tab')), img = document.getElementById('sheetimg'),
-      panel = document.getElementById('sheet'), md = document.getElementById('mdesc');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+
+  // clips play only while on screen, and never under reduced motion
+  var vids = document.querySelectorAll('video[data-auto]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      else v.pause();
+    }); }, {threshold:.25});
+    vids.forEach(function(v){ vo.observe(v); });
+  }
+
+  // style picker
+  var tabs = [].slice.call(document.querySelectorAll('.tab')), frame = document.getElementById('frame'),
+      sheet = document.getElementById('sheetimg'), desc = document.getElementById('desc'), panel = document.getElementById('panel');
   function pick(t, focus){
-    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
-    img.src = 'img/' + t.dataset.img + '.jpg'; img.alt = t.dataset.alt;
-    panel.setAttribute('aria-labelledby', t.id);
-    md.textContent = t.querySelector('span').textContent;
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    var k = t.dataset.k, name = t.querySelector('b').textContent;
+    frame.src = 'img/f-' + k + '.jpg'; frame.alt = 'Opening frame of the ' + name + ' example';
+    sheet.src = 'img/' + k + '.jpg'; sheet.alt = name + ' style sheet';
+    desc.textContent = t.dataset.d; panel.setAttribute('aria-labelledby', t.id);
     if (focus) t.focus();
   }
   tabs.forEach(function(t, i){
     t.addEventListener('click', function(){ pick(t); });
     t.addEventListener('keydown', function(e){
-      var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
-      if (!d) return; e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true);
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
-  md.textContent = tabs[0].querySelector('span').textContent;
-
-  // example video: plays by itself unless the visitor prefers reduced motion
-  var v = document.getElementById('ex'), pp = document.getElementById('pp');
-  function label(){ pp.textContent = v.paused ? 'Play' : 'Pause'; }
-  pp.addEventListener('click', function(){ if (v.paused) v.play(); else v.pause(); });
-  v.addEventListener('play', label); v.addEventListener('pause', label);
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
 })();
 </script>
 </body>
