@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131314">
+<title>Faceless Shorts skill</title>
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="description" content="A skill for Claude Code that scripts, voices, captions, animates and renders narrated vertical shorts in code on your own computer.">
+<link rel="canonical" href="https://mohamed-elhossamy.github.io/curiocoded/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faceless Shorts skill by Curio Coded">
+<meta property="og:description" content="Animated shorts, built in code. A skill for Claude Code that makes narrated vertical shorts on your own computer.">
+<meta property="og:image" content="https://mohamed-elhossamy.github.io/curiocoded/img/og.png">
+<meta property="og:url" content="https://mohamed-elhossamy.github.io/curiocoded/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* ============ EDIT THESE BEFORE GOING LIVE ============ */
+window.SITE = {
+  product:  'Faceless Shorts skill',
+  price:    '$29',                 // shown on the buttons. Must match the price in the store.
+  checkout: '',                    // the store's product link. Empty = buttons say checkout is not open yet.
+  support:  'curiocoded@gmail.com',                  // support email shown in the footer
+  seller:   'Mohamed Elhossamy',     // the name buyers see as the maker
+  accounts: { tiktok: 'https://www.tiktok.com/@curiocoded', instagram: 'https://www.instagram.com/curiocoded/', youtube: 'https://www.youtube.com/@curiocoded' }   // full profile links
+};
+</script>
+<style>
+:root{
+  /* graphite ramp, one accent taken from the Curio Coded question mark */
+  --bg:#131314; --raise:#1b1b1d; --raise2:#232326;
+  --line:rgba(240,238,232,.10); --line2:rgba(240,238,232,.18);
+  --text:#f0eee8; --text2:#b4b2ac; --text3:#85837e;
+  --accent:#ffcf1f; --accent-ink:#17150b;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-48px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500}
+.skip:focus{top:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+[id]{scroll-margin-top:88px}
+
+/* brace signature: the logo's { } around one word */
+.br{font-family:var(--mono);font-weight:400;color:var(--accent)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(19,19,20,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
+.logo .q{font:500 17px/1 var(--mono);color:var(--text)}
+.logo .q b{color:var(--accent);font-weight:500}
+.links{display:flex;gap:28px;margin-left:auto}
+.links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .15s var(--ease)}
+.links a:hover{color:var(--text)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:10px;font:500 16px/1 var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease);touch-action:manipulation}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{background:#ffdb52}
+.btn.sec{border-color:var(--line2);color:var(--text)}
+.btn.sec:hover{background:var(--raise)}
+.btn:active{transform:scale(.98)}
+.btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:8px}
+.btn[aria-disabled="true"]{background:var(--raise2);color:var(--text2);border-color:var(--line);cursor:default;transform:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding:72px 0 96px}
+.hero h1{font-size:clamp(40px,5.6vw,72px);line-height:1.04;letter-spacing:-.03em}
+.hero p{margin-top:24px;font-size:19px;line-height:1.55;color:var(--text2);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.phone{position:relative;justify-self:center;width:min(100%,336px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line2);box-shadow:0 0 0 8px var(--raise),0 0 0 9px var(--line),0 40px 80px -24px rgba(0,0,0,.7)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.pp{position:absolute;right:12px;bottom:12px;height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.6);color:#fff;font:500 13px/1 var(--sans);cursor:pointer}
+.cap{margin-top:20px;text-align:center;font-size:13px;color:var(--text3)}
+
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em}
+.sub{margin-top:12px;color:var(--text2);max-width:60ch}
+
+/* styles viewer */
+.viewer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;margin-top:48px;align-items:start}
+.tabs{display:grid;gap:2px}
+.tab{display:grid;gap:4px;width:100%;text-align:left;padding:14px 16px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text2);font:inherit;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.tab b{font-weight:500;font-size:17px;color:var(--text)}
+.tab span{font-size:14px;line-height:1.45;display:none}
+.tab small{font:400 12px/1 var(--mono);color:var(--text3)}
+.tab:hover{background:var(--raise)}
+.tab[aria-selected="true"]{background:var(--raise);border-color:var(--line)}
+.tab[aria-selected="true"] span{display:block}
+.tab[aria-selected="true"] b::before{content:'{ ';font-family:var(--mono);font-weight:400;color:var(--accent)}
+.tab[aria-selected="true"] b::after{content:' }';font-family:var(--mono);font-weight:400;color:var(--accent)}
+.sheet{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--raise)}
+.sheet img{width:100%;height:auto}
+.sheetnote{margin-top:12px;font-size:13px;color:var(--text3)}
+#watch{margin-top:24px;font-size:14px;color:var(--text2);display:flex;gap:16px;flex-wrap:wrap}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:48px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line2);padding-top:16px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 13px/1 var(--mono);color:var(--accent)}
+.steps h3{font-size:18px;margin-top:12px}
+.steps p{margin-top:8px;color:var(--text2);font-size:15px;line-height:1.55}
+
+/* before you buy */
+.facts{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;margin-top:48px}
+.facts h3{font-size:18px}
+.spec{margin-top:16px}
+.spec div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.spec dt{color:var(--text3);font-size:14px;padding-top:1px}
+.spec dd{font-size:15px;color:var(--text)}
+.plain{margin-top:16px;display:grid;gap:12px}
+.plain li{position:relative;padding-left:20px;font-size:15px;color:var(--text2)}
+.plain li::before{content:'';position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--text3)}
+.not{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stack{display:grid;gap:40px;align-content:start}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:500;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:400 18px/1 var(--mono);color:var(--text3)}
+details[open] summary::after{content:'\2212'}
+summary:hover::after{color:var(--accent)}
+details p{padding:0 0 20px;color:var(--text2);max-width:62ch;font-size:15px}
+
+/* buy */
+.buy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:48px}
+.price{font:500 clamp(64px,9vw,112px)/.9 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.buy h2{margin-top:20px}
+.buy .sub{max-width:48ch}
+.buyact{display:grid;gap:12px;justify-items:end}
+.note{font-size:13px;color:var(--text3);max-width:34ch;text-align:right}
+
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--text3);font-size:13px;display:grid;gap:8px}
+footer p{max-width:80ch}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .nav .wrap{justify-content:space-between}
+  .hero{grid-template-columns:1fr;gap:48px;padding:48px 0 64px}
+  .hero p{font-size:17px}
+  .phone{width:min(78%,300px)}
+  section{padding:64px 0}
+  .viewer,.faq,.facts{grid-template-columns:1fr;gap:32px}
+  .tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:10px 14px;border-color:var(--line)}
+  .tab span,.tab small{display:none!important}
+  .tab b{font-size:15px}
+  .tab[aria-selected="true"] b::before,.tab[aria-selected="true"] b::after{content:none}
+  .tab[aria-selected="true"]{border-color:var(--accent)}
+  .mdesc{display:block!important}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .spec div{grid-template-columns:104px 1fr}
+  .buy{grid-template-columns:1fr;padding:28px;align-items:start}
+  .buyact{justify-items:start}
+  .note{text-align:left}
+  .btn{width:100%}
+  .btn.sm{width:auto}
+}
+.mdesc{display:none;font-size:15px;color:var(--text2);margin:-12px 0 16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tab,.links a{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" translate="no"><span class="q" aria-hidden="true">{<b>?</b>}</span>Curio Coded</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#styles">Styles</a>
+      <a href="#how">How it works</a>
+      <a href="#need">Requirements</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn pri sm" data-buy data-short href="#buy">Get the skill</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <h1>Animated shorts, built in <span class="br">{</span>code<span class="br">}</span></h1>
+      <p>A skill for Claude Code that scripts, voices, captions, animates and renders vertical shorts on your own computer. You bring your own Claude plan.</p>
+      <div class="cta">
+        <a class="btn pri" data-buy href="#buy">Get the skill</a>
+        <a class="btn sec" href="#styles">See the six styles</a>
+      </div>
+    </div>
+    <div>
+      <div class="phone">
+        <video id="ex" muted loop playsinline preload="metadata" poster="img/example-poster.jpg" width="540" height="960" aria-label="Example short made by the skill: what happens if you hold your breath, in the Deep Dive 3D style. Silent preview.">
+          <source src="img/example.mp4" type="video/mp4">
+        </video>
+        <button class="pp" id="pp" type="button" aria-controls="ex">Play</button>
+      </div>
+      <p class="cap">A real render from the skill, shown without sound</p>
+    </div>
+  </div>
+
+  <section id="styles">
+    <h2>Six looks, each with a finished example</h2>
+    <p class="sub">Every style ships with its style sheet, its rule book and a complete project that renders as it is.</p>
+    <div class="viewer">
+      <div class="tabs" role="tablist" aria-label="Video styles">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="sheet" id="t-deep-dive" data-img="deep-dive" data-alt="Deep Dive 3D style sheet: stylised 3D people, x-ray bodies, scenes inside the body and captions with one yellow word"><b>Deep Dive 3D</b><span>Body and science explainers. Sculpted 3D people in sunlit rooms, glowing x-ray cutaways and camera trips through blood vessels.</span><small>3D, 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-night-file" tabindex="-1" data-img="night-file" data-alt="Night File 3D style sheet: dark rooms with one light, a red glowing figure, case files and typewriter captions"><b>Night File 3D</b><span>Unsolved mysteries and true crime. Dark rooms with a single light, faceless figures, typewriter dates and case-file inserts.</span><small>3D, 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-tall-tale" tabindex="-1" data-img="tall-tale" data-alt="Tall Tale 3D style sheet: flat cartoon people with round heads in a sunny 3D town, one-word captions"><b>Tall Tale 3D</b><span>Funny true stories. Flat cartoon people acting in a sunny 3D town, a camera that keeps moving, one word on screen at a time.</span><small>2D in 3D, 40 to 60 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-inside-out" tabindex="-1" data-img="inside-out" data-alt="Inside Out style sheet: flat 2D character with an x-ray torso and bold two-word captions"><b>Inside Out</b><span>Fast flat explainers. A simple hero, x-ray cutaways, bold captions and a cut every second or two.</span><small>2D, 25 to 40 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-stick-story" tabindex="-1" data-img="stick-story" data-alt="Stick Story style sheet: stick figures with expressive eyes in flat rooms with gold step cards"><b>Stick Story</b><span>Survival steps and what-would-you-do stories. Stick people with acting eyes, flat rooms by day and night, gold step cards.</span><small>2D, 30 to 45 s</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="sheet" id="t-paper-atlas" tabindex="-1" data-img="paper-atlas" data-alt="Paper Atlas style sheet: cut-paper history scenes with parchment maps and crimson routes"><b>Paper Atlas</b><span>History in cut paper. Parchment maps, crimson routes, gold date ribbons and period figures.</span><small>2D, 30 to 45 s</small></button>
+      </div>
+      <div id="sheet" role="tabpanel" aria-labelledby="t-deep-dive">
+        <p class="mdesc" id="mdesc"></p>
+        <div class="sheet"><img id="sheetimg" src="img/deep-dive.jpg" width="1280" height="666" alt="Deep Dive 3D style sheet: stylised 3D people, x-ray bodies, scenes inside the body and captions with one yellow word"></div>
+        <p class="sheetnote">The style sheet that ships with this style, drawn by the style's own code</p>
+      </div>
+    </div>
+    <p id="watch" hidden>Finished videos:</p>
+  </section>
+
+  <section id="how">
+    <h2>From a topic to an MP4</h2>
+    <p class="sub">You give Claude a topic. The skill tells it how to do the rest, and it asks before it builds.</p>
+    <ol class="steps">
+      <li><h3>Plan</h3><p>Claude writes the narration, the caption for each cut, the shot list and the sources for every fact.</p></li>
+      <li><h3>Voice</h3><p>A voice model that runs on your computer reads the script. You can record your own voice instead.</p></li>
+      <li><h3>Timing</h3><p>A speech model on your computer finds when each word is said, so cuts and captions land on the word.</p></li>
+      <li><h3>Animation</h3><p>Each shot is drawn in code with the style's kit. The 3D styles render real 3D in the browser.</p></li>
+      <li><h3>Sound</h3><p>Sound effects and a music bed are generated in code and mixed under the voice.</p></li>
+      <li><h3>Check and render</h3><p>Claude reviews a time-stamped sheet of the whole video, fixes what is wrong, then renders a 1080 by 1920 MP4.</p></li>
+    </ol>
+  </section>
+
+  <section id="need">
+    <h2>Read this before you buy</h2>
+    <p class="sub">Sales are final, so check that your setup fits.</p>
+    <div class="facts">
+      <div class="stack">
+        <div>
+          <h3>What you need</h3>
+          <dl class="spec">
+            <div><dt>Claude Code</dt><dd>On a Claude plan that includes it. That is a separate purchase from Anthropic.</dd></div>
+            <div><dt>Computer</dt><dd>Mac, Windows or Linux. On Windows the scripts run in Git&nbsp;Bash.</dd></div>
+            <div><dt>Software</dt><dd>Node.js 22 or newer, ffmpeg, Google Chrome and Python 3.10 or newer. Claude installs what is missing.</dd></div>
+            <div><dt>Disk</dt><dd>About 1&nbsp;GB for the voice and speech models, downloaded once during setup.</dd></div>
+            <div><dt>Render time</dt><dd>Without graphics acceleration the 3D styles take about two seconds per frame, so a 37 second video is roughly half an hour.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>In the download</h3>
+          <ul class="plain">
+            <li>The skill file Claude follows, with the build and quality-check process</li>
+            <li>Six styles, each with a style sheet, a rule book and a complete example project</li>
+            <li>Setup and self-test scripts, plus the voice, timing and sound tools</li>
+            <li>One-command render, batch render that skips finished videos, and an automatic check of each video against platform specs and loudness</li>
+            <li>A title, caption and hashtags file written for each video</li>
+            <li>Install guide and licence. Updates to this version go to the email you buy with</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="not">
+          <h3>What it does not do</h3>
+          <ul class="plain">
+            <li>It does not post videos for you or grow an account for you</li>
+            <li>It does not promise views, followers or income. Nobody can</li>
+            <li>It does not use AI image or video generators. The pictures are code, so there is no cost per video beyond your Claude plan</li>
+            <li>It does not check facts without supervision. Claude lists its sources and you should read them</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Licence in plain words</h3>
+          <ul class="plain">
+            <li>One buyer, on your own computers</li>
+            <li>Make and publish as many videos as you like, for yourself or for clients, and keep what they earn</li>
+            <li>Do not share, resell or republish the skill files themselves</li>
+            <li>The bundled open-source parts keep their own licences, which are included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="faq">
+      <h2>Questions</h2>
+      <div>
+        <details><summary>Do I need to know how to code?</summary><p>No. You talk to Claude in plain language and it runs the steps. You do need to be comfortable installing Claude Code and letting it run commands on your computer.</p></details>
+        <details><summary>Is the voice a real person?</summary><p>No. It is an open-source text-to-speech model called Kokoro that runs on your own computer. If you would rather not use an AI voice, record the script yourself and the skill times the video to your recording. Check each platform's rules on labelling AI-generated audio before you post.</p></details>
+        <details><summary>Can I use the videos commercially?</summary><p>Yes. The videos you make are yours. Each platform decides for itself what it pays for, so read their monetisation rules.</p></details>
+        <details><summary>Does it work without a Claude subscription?</summary><p>No. The skill is a set of instructions and tools for Claude Code. Without Claude Code there is nothing to follow them.</p></details>
+        <details><summary>What if it does not work on my computer?</summary><p>Run the self-test that comes with it and send us what it prints. We will help you get it running. Check the requirements above before you buy, because sales are final.</p></details>
+        <details><summary>Can I get a refund?</summary><p>No. This is a download you keep, so all sales are final, except where the law in your country gives you a right to a refund.</p></details>
+        <details><summary>Who takes the payment?</summary><p>Checkout, tax and the download are handled by our store provider, which appears as the seller on your receipt.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="buy">
+      <div>
+        <p class="price" id="price"></p>
+        <h2>One payment, yours to keep</h2>
+        <p class="sub">One download with all six styles. No subscription from us. All sales are final, so read the requirements first.</p>
+      </div>
+      <div class="buyact">
+        <a class="btn pri" data-buy href="#buy">Get the skill</a>
+        <p class="note" id="buynote">You go to our store's secure checkout. Any tax is added there for your country.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="wrap">
+  <p id="sellerline">Faceless Shorts skill</p>
+  <p>This page is an advertisement for our own product. It is not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+  <p>Bundled open-source software and fonts are used under their own licences, which ship in the download.</p>
+</footer>
+<script>
+(function(){
+  var S = window.SITE || {};
+  // which platform sent the visitor: bio links use #tiktok, #instagram or #youtube
+  var src = (location.hash || '').replace('#','').toLowerCase();
+  if (['tiktok','instagram','youtube'].indexOf(src) < 0) src = '';
+  var url = S.checkout || '';
+  if (url && src) url += (url.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + src + '&utm_medium=bio';
+  document.querySelectorAll('[data-buy]').forEach(function(b){
+    var short = b.hasAttribute('data-short');
+    if (url) { b.href = url; b.textContent = short ? 'Get the skill' : 'Get the skill for ' + (S.price || ''); b.rel = 'noopener'; }
+    else if (short) { b.href = '#buy'; }
+    else { b.textContent = 'Checkout is not open yet'; b.setAttribute('aria-disabled','true'); b.removeAttribute('href'); }
+  });
+  document.getElementById('price').textContent = S.price || '';
+  if (!url) document.getElementById('buynote').textContent = 'Sales have not started. Check back soon.';
+  var line = [S.product || 'Faceless Shorts skill'];
+  if (S.seller) line.push('Sold by ' + S.seller);
+  if (S.support) line.push('Help: ' + S.support);
+  document.getElementById('sellerline').textContent = line.join(' · ');
+  var w = document.getElementById('watch'), names = {tiktok:'TikTok', instagram:'Instagram', youtube:'YouTube'}, any = false;
+  Object.keys(names).forEach(function(k){
+    var u = (S.accounts || {})[k]; if (!u) return; any = true;
+    var a = document.createElement('a'); a.href = u; a.textContent = names[k]; a.rel = 'noopener'; w.appendChild(a);
+  });
+  if (any) w.hidden = false;
+
+  // style viewer
+  var tabs = [].slice.call(document.querySelectorAll('.tab')), img = document.getElementById('sheetimg'),
+      panel = document.getElementById('sheet'), md = document.getElementById('mdesc');
+  function pick(t, focus){
+    tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+    img.src = 'img/' + t.dataset.img + '.jpg'; img.alt = t.dataset.alt;
+    panel.setAttribute('aria-labelledby', t.id);
+    md.textContent = t.querySelector('span').textContent;
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(t); });
+    t.addEventListener('keydown', function(e){
+      var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+      if (!d) return; e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+  md.textContent = tabs[0].querySelector('span').textContent;
+
+  // example video: plays by itself unless the visitor prefers reduced motion
+  var v = document.getElementById('ex'), pp = document.getElementById('pp');
+  function label(){ pp.textContent = v.paused ? 'Play' : 'Pause'; }
+  pp.addEventListener('click', function(){ if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+})();
+</script>
+</body>
+</html>
