@@ -28,6 +28,7 @@ window.SITE = {
   checkout: 'https://curiocoded.gumroad.com/l/mztnx',                    // the store's product link. Empty = buttons say checkout is not open yet.
   support:  'curiocoded@gmail.com',                  // support email shown in the footer
   seller:   'Curio Coded',           // the name buyers see as the maker
+  town:     { product: 'In This Town skill', price: '$19', checkout: 'https://curiocoded.gumroad.com/l/in-this-town' },   // second product. Empty checkout = its button says it is not on sale yet.
   accounts: { tiktok: 'https://www.tiktok.com/@curiocoded', instagram: 'https://www.instagram.com/curiocoded/', youtube: 'https://www.youtube.com/@curiocoded' }   // full profile links
 };
 </script>
@@ -174,6 +175,19 @@ details p{margin:0 0 18px;color:var(--text2);max-width:62ch}
 .price{font:800 clamp(64px,8vw,112px)/1 var(--display);letter-spacing:-.05em;margin:0 0 8px;color:var(--y)}
 .buyact{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
 .buyact .note{max-width:34ch;margin:0;font-size:14px;color:var(--text3)}
+/* second product */
+.town{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.town h2 .y{color:var(--y)}
+.town ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:14px}
+.town li{padding-left:22px;position:relative;color:var(--text2)}
+.town li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--y)}
+.town li b{color:var(--text);font-weight:600}
+.town .tprice{font:700 40px/1 var(--display);letter-spacing:-.03em;color:var(--y);margin:0}
+.town .buyact{margin-top:0}
+.duo{position:relative;height:560px}
+.duo .ph{width:270px}
+.duo .ph:first-child{left:8%;top:0;rotate:-4deg}
+.duo .ph:last-child{right:8%;bottom:0;rotate:4deg}
 
 footer{padding:56px 0 72px;color:var(--text3);font-size:14px;display:grid;gap:10px}
 footer p{margin:0;max-width:80ch}
@@ -208,6 +222,8 @@ footer p{margin:0;max-width:80ch}
   .c-cmd{grid-column:span 2}.c-zero,.c-batch,.c-post,.c-local{grid-column:span 1}
   .buy{grid-template-columns:1fr;padding:48px 32px}
   .buy .art{width:min(320px,80%);margin:-24px auto -40px}
+  .town{grid-template-columns:1fr;gap:40px}
+  .duo{height:500px;max-width:560px;width:100%;margin-inline:auto}
 }
 /* phone */
 @media (max-width:640px){
@@ -233,6 +249,10 @@ footer p{margin:0;max-width:80ch}
   .spec div{grid-template-columns:1fr;gap:2px}
   .buy{padding:40px 22px}
   .buyact .btn{width:100%}
+  .duo{height:420px}
+  .duo .ph{width:200px}
+  .duo .ph:first-child{left:2%}
+  .duo .ph:last-child{right:2%}
 }
 </style>
 </head>
@@ -246,6 +266,7 @@ footer p{margin:0;max-width:80ch}
       <a href="#styles">Styles</a>
       <a href="#how">How it works</a>
       <a href="#faq">Questions</a>
+      <a href="#town">In This Town</a>
     </nav>
     <a class="btn pri sm" data-buy data-short href="#buy">Get the skill</a>
   </div>
@@ -416,6 +437,29 @@ voice → words → check → cues → mix → sheet → mp4 → verify
       <img class="art" src="img/brand-3d.jpg" width="960" height="960" alt="" loading="lazy">
     </div>
   </section>
+
+  <section id="town">
+    <div class="town">
+      <div>
+        <h2 class="rv">Also from Curio Coded: <span class="y">In This Town</span></h2>
+        <p class="sub rv" style="margin-bottom:28px">A second skill for Claude Code. It makes blocky 3D town cartoons where one strange rule changes everyone's day, with animals, coins, one-word captions and narration.</p>
+        <ul class="rv">
+          <li><b>Write one line, get an episode.</b> Claude writes the story, stages every shot and renders a 1080x1920 MP4.</li>
+          <li><b>24 scene types and 7 animals,</b> from street crowds and pull-up bars to penguins and a lion.</li>
+          <li><b>Three example episodes</b> that render as they are, plus post text for each upload.</li>
+        </ul>
+        <div class="buyact rv">
+          <p class="tprice" id="tprice"></p>
+          <a class="btn pri" data-town href="#town">Get In This Town</a>
+          <p class="note" id="townnote">A separate download from the Faceless Shorts skill. Checkout is on Gumroad.</p>
+        </div>
+      </div>
+      <div class="duo rv" aria-label="Two clips from the In This Town example episode, playing without sound">
+        <div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/t-coins.jpg" width="360" height="640" aria-label="A bear sneezes a gold coin"><source src="img/t-coins.mp4" type="video/mp4"></video></div>
+        <div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/t-pullup.jpg" width="360" height="640" aria-label="A townsperson counts pull-ups"><source src="img/t-pullup.mp4" type="video/mp4"></video></div>
+      </div>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -440,8 +484,15 @@ voice → words → check → cues → mix → sheet → mp4 → verify
     else { b.textContent = 'Checkout is not open yet'; b.setAttribute('aria-disabled','true'); b.removeAttribute('href'); }
   });
   document.getElementById('price').textContent = S.price || '';
+  var T = S.town || {}, turl = T.checkout || '';
+  if (turl && src) turl += (turl.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + src + '&utm_medium=bio';
+  document.getElementById('tprice').textContent = T.price || '';
+  document.querySelectorAll('[data-town]').forEach(function(b){
+    if (turl) { b.href = turl; b.rel = 'noopener'; }
+    else { b.textContent = 'Not on sale yet'; b.setAttribute('aria-disabled','true'); b.removeAttribute('href'); }
+  });
   if (!url) document.getElementById('buynote').textContent = 'Sales have not started. Check back soon.';
-  var line = [S.product || 'Faceless Shorts skill'];
+  var line = [(S.product || 'Faceless Shorts skill') + (T.product ? ' and ' + T.product : '')];
   if (S.seller) line.push('Sold by ' + S.seller);
   if (S.support) line.push('Help: ' + S.support);
   document.getElementById('sellerline').textContent = line.join('. ');
