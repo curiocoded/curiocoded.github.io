@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#020a1f">
-<title>Faceless Shorts skill by Curio Coded</title>
-<meta name="claude:search" content="Sales page for the Faceless Shorts skill by Curio Coded, which makes animated vertical shorts in code. Dark navy page with a yellow accent, a glossy 3D logo, a wall of looping example clips, a style picker, a six-step pipeline and a $29 buy panel.">
+<title>Explainer Shorts Studio by Curio Coded</title>
+<meta name="claude:search" content="Sales page for Explainer Shorts Studio and Town Cartoon Studio by Curio Coded, which makes animated vertical shorts in code. Dark navy page with a yellow accent, a glossy 3D logo, a wall of looping example clips, a style picker, a six-step pipeline and a $29 buy panel.">
 <link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="description" content="A skill for Claude Code that writes, voices, captions, animates and renders narrated vertical shorts in code on your own computer.">
 <link rel="canonical" href="https://curiocoded.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Faceless Shorts skill by Curio Coded">
+<meta property="og:title" content="Explainer Shorts Studio by Curio Coded">
 <meta property="og:description" content="Animated shorts, built in code. A skill for Claude Code that makes narrated vertical shorts on your own computer.">
 <meta property="og:image" content="https://curiocoded.github.io/img/og.jpg">
 <meta property="og:url" content="https://curiocoded.github.io/">
@@ -23,12 +23,12 @@
 <script>
 /* ============ EDIT THESE BEFORE GOING LIVE ============ */
 window.SITE = {
-  product:  'Faceless Shorts skill',
+  product:  'Explainer Shorts Studio',
   price:    '$29',                 // shown on the buttons. Must match the price in the store.
   checkout: 'https://curiocoded.gumroad.com/l/mztnx',                    // the store's product link. Empty = buttons say checkout is not open yet.
   support:  'curiocoded@gmail.com',                  // support email shown in the footer
   seller:   'Curio Coded',           // the name buyers see as the maker
-  town:     { product: 'In This Town skill', price: '$19', checkout: 'https://curiocoded.gumroad.com/l/in-this-town' },   // second product. Empty checkout = its button says it is not on sale yet.
+  town:     { product: 'Town Cartoon Studio', price: '$19', checkout: 'https://curiocoded.gumroad.com/l/in-this-town' },   // second product. Empty checkout = its button says it is not on sale yet.
   accounts: { tiktok: 'https://www.tiktok.com/@curiocoded', instagram: 'https://www.instagram.com/curiocoded/', youtube: 'https://www.youtube.com/@curiocoded' }   // full profile links
 };
 </script>
@@ -175,6 +175,11 @@ details p{margin:0 0 18px;color:var(--text2);max-width:62ch}
 .price{font:800 clamp(64px,8vw,112px)/1 var(--display);letter-spacing:-.05em;margin:0 0 8px;color:var(--y)}
 .buyact{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:32px}
 .buyact .note{max-width:34ch;margin:0;font-size:14px;color:var(--text3)}
+/* walkthrough images */
+.walkh{font:600 20px/1.3 var(--sans);margin:56px 0 18px}
+.walk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--line2) transparent}
+.walk a{flex:0 0 min(860px,88%);scroll-snap-align:start;border-radius:var(--rs);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.walk img{width:100%;height:auto}
 /* second product */
 .town{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .town h2 .y{color:var(--y)}
@@ -266,7 +271,7 @@ footer p{margin:0;max-width:80ch}
       <a href="#styles">Styles</a>
       <a href="#how">How it works</a>
       <a href="#faq">Questions</a>
-      <a href="#town">In This Town</a>
+      <a href="#town">Town Cartoon Studio</a>
     </nav>
     <a class="btn pri sm" data-buy data-short href="#buy">Get the skill</a>
   </div>
@@ -277,7 +282,7 @@ footer p{margin:0;max-width:80ch}
   <div class="hero">
     <div>
       <h1 class="rv">Animated shorts, built in <span class="y">code</span></h1>
-      <p class="lede rv">A Claude Code skill that writes, voices, captions, animates and renders vertical shorts on your own computer.</p>
+      <p class="lede rv">Explainer Shorts Studio is a Claude Code skill that writes, voices, captions, animates and renders vertical shorts on your own computer.</p>
       <div class="cta rv">
         <a class="btn pri" data-buy href="#buy">Get the skill</a>
         <a class="btn sec" href="#examples">Watch examples</a>
@@ -339,6 +344,12 @@ footer p{margin:0;max-width:80ch}
       <li><span class="dot">05</span><div><h3>Sound</h3><p>Effects and a music bed, generated and mixed under the voice.</p></div></li>
       <li><span class="dot">06</span><div><h3>Render</h3><p>Checked frame by frame, then a 1080 by 1920 MP4.</p></div></li>
     </ol>
+    <h3 class="walkh rv">See it on the included example</h3>
+    <div class="walk rv" tabindex="0" aria-label="Walkthrough of the included Deep Dive example, scroll sideways">
+      <a href="img/walk/fs-1.jpg"><img src="img/walk/fs-1.jpg" width="1920" height="1080" loading="lazy" alt="Step 1: an example request, and the real script.json Claude writes: narration lines, caption chunks and fact sources"></a>
+      <a href="img/walk/fs-2.jpg"><img src="img/walk/fs-2.jpg" width="1920" height="1080" loading="lazy" alt="Step 2: real output of the timing check and the real contact sheet of the first 20 seconds"></a>
+      <a href="img/walk/fs-3.jpg"><img src="img/walk/fs-3.jpg" width="1920" height="1080" loading="lazy" alt="Step 3: three frames of the finished MP4 and the post.json with title, caption and hashtags"></a>
+    </div>
   </section>
 
   <section id="get">
@@ -441,8 +452,8 @@ voice → words → check → cues → mix → sheet → mp4 → verify
   <section id="town">
     <div class="town">
       <div>
-        <h2 class="rv">Also from Curio Coded: <span class="y">In This Town</span></h2>
-        <p class="sub rv" style="margin-bottom:28px">A second skill for Claude Code. It makes blocky 3D town cartoons where one strange rule changes everyone's day, with animals, coins, one-word captions and narration.</p>
+        <h2 class="rv">Also from Curio Coded: <span class="y">Town Cartoon Studio</span></h2>
+        <p class="sub rv" style="margin-bottom:28px">A second skill for Claude Code. It makes "In this town" shorts: blocky 3D town cartoons where one strange rule changes everyone's day, with animals, coins, one-word captions and narration.</p>
         <ul class="rv">
           <li><b>Write one line, get an episode.</b> Claude writes the story, stages every shot and renders a 1080x1920 MP4.</li>
           <li><b>24 scene types and 7 animals,</b> from street crowds and pull-up bars to penguins and a lion.</li>
@@ -450,8 +461,8 @@ voice → words → check → cues → mix → sheet → mp4 → verify
         </ul>
         <div class="buyact rv">
           <p class="tprice" id="tprice"></p>
-          <a class="btn pri" data-town href="#town">Get In This Town</a>
-          <p class="note" id="townnote">A separate download from the Faceless Shorts skill. Checkout is on Gumroad.</p>
+          <a class="btn pri" data-town href="#town">Get Town Cartoon Studio</a>
+          <p class="note" id="townnote">A separate download from Explainer Shorts Studio. Checkout is on Gumroad.</p>
         </div>
       </div>
       <div class="duo rv" aria-label="Two clips from the In This Town example episode, playing without sound">
@@ -459,13 +470,19 @@ voice → words → check → cues → mix → sheet → mp4 → verify
         <div class="ph"><video data-auto muted loop playsinline preload="none" poster="img/t-pullup.jpg" width="360" height="640" aria-label="A townsperson counts pull-ups"><source src="img/t-pullup.mp4" type="video/mp4"></video></div>
       </div>
     </div>
+    <h3 class="walkh rv">What Claude does with it</h3>
+    <div class="walk rv" tabindex="0" aria-label="Walkthrough of the included example episode, scroll sideways">
+      <a href="img/walk/itt-1.jpg"><img src="img/walk/itt-1.jpg" width="1920" height="1080" loading="lazy" alt="Step 1: an example request, and the real plan file with narration lines and shots"></a>
+      <a href="img/walk/itt-2.jpg"><img src="img/walk/itt-2.jpg" width="1920" height="1080" loading="lazy" alt="Step 2: real checker output and the real shot sheet of the example episode"></a>
+      <a href="img/walk/itt-3.jpg"><img src="img/walk/itt-3.jpg" width="1920" height="1080" loading="lazy" alt="Step 3: three frames of the finished MP4 and its post.json"></a>
+    </div>
   </section>
 </div>
 </main>
 
 <footer class="wrap">
   <p id="watch" hidden>Follow Curio Coded:</p>
-  <p id="sellerline">Faceless Shorts skill</p>
+  <p id="sellerline">Explainer Shorts Studio</p>
   <p>This page is an advertisement for our own product. It is not made, endorsed or sponsored by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
   <p>Bundled open-source software and fonts are used under their own licences, which ship in the download.</p>
 </footer>
@@ -492,7 +509,7 @@ voice → words → check → cues → mix → sheet → mp4 → verify
     else { b.textContent = 'Not on sale yet'; b.setAttribute('aria-disabled','true'); b.removeAttribute('href'); }
   });
   if (!url) document.getElementById('buynote').textContent = 'Sales have not started. Check back soon.';
-  var line = [(S.product || 'Faceless Shorts skill') + (T.product ? ' and ' + T.product : '')];
+  var line = [(S.product || 'Explainer Shorts Studio') + (T.product ? ' and ' + T.product : '')];
   if (S.seller) line.push('Sold by ' + S.seller);
   if (S.support) line.push('Help: ' + S.support);
   document.getElementById('sellerline').textContent = line.join('. ');
